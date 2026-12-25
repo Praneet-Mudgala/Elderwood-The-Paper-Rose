@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 @onready var anim = $AnimatedSprite2D
 
-@export var speed: float = 100.0
+@export var walk_speed: float = 100.0
+@export var run_speed: float = 200.0
 
-var facing_direction := "down"
+var facing_direction := "Down"
 
 
 func _physics_process(_delta):
@@ -18,18 +19,22 @@ func _physics_process(_delta):
 	if input_direction != Vector2.ZERO:
 		if abs(input_direction.x) > abs(input_direction.y):
 			if input_direction.x > 0:
-				facing_direction = "right"
+				facing_direction = "Right"
 			else:
-				facing_direction = "left"
+				facing_direction = "Left"
 		else:
 			if input_direction.y > 0:
-				facing_direction = "down"
+				facing_direction = "Down"
 			else:
-				facing_direction = "up"
+				facing_direction = "Up"
 		
 		anim.play("Walk" + facing_direction)
 	else:
 		anim.play("Idle" + facing_direction)
+	
+	var speed = walk_speed
+	if Input.is_action_pressed("run"):
+		speed = run_speed
 	
 	velocity = input_direction * speed
 	move_and_slide()

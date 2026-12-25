@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4qapycres6w5"]
+
+[ext_resource type="PackedScene" uid="uid://bx6wyh8wmg3ly" path="res://scenes/detective_house.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bwefgpksvbmfm" path="res://scenes/player.tscn" id="2_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=1066232067]
+
+[node name="WorldContainer" type="Node2D" parent="." unique_id=454866366]
+
+[node name="DetectiveHouse" parent="WorldContainer" unique_id=922022515 instance=ExtResource("1_0wfyh")]
+
+[node name="Player" parent="." unique_id=75927202 instance=ExtResource("2_sugp2")]
+position = Vector2(342, 119)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1941288066]
