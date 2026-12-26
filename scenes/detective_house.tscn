@@ -1,13 +1,15 @@
 [gd_scene format=4 uid="uid://bx6wyh8wmg3ly"]
 
+[ext_resource type="Script" uid="uid://dha8jcpiyep1v" path="res://scripts/detective_house.gd" id="1_8bgwb"]
 [ext_resource type="TileSet" uid="uid://ccwyopnkwapli" path="res://assets/InteriorTileset.tres" id="1_ko1r6"]
 [ext_resource type="Script" uid="uid://uvwa2m4eggd7" path="res://scripts/telephone.gd" id="2_g5jha"]
-[ext_resource type="Script" uid="uid://c7vvpcdutsoo" path="res://scripts/door.gd" id="3_8bgwb"]
+[ext_resource type="Script" uid="uid://c7vvpcdutsoo" path="res://scripts/detectiveFrontDoor.gd" id="3_8bgwb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bgwb"]
 size = Vector2(66, 15.5)
 
 [node name="DetectiveHouse" type="Node2D" unique_id=922022515]
+script = ExtResource("1_8bgwb")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=992810060]
 

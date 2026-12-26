@@ -1,5 +1,6 @@
 extends Control
 
+signal dialogue_started
 signal dialogue_finished
 
 @onready var portrait: TextureRect = $Portrait
@@ -56,6 +57,7 @@ func start_dialogue(lines: Array):
 	dialogue_lines = lines
 	current_line_index = 0
 	dialogue_active = true
+	dialogue_started.emit()
 	
 	show()
 	display_current_line()
