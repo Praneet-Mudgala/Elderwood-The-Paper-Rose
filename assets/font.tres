@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://do2lpwpj88ono"]
+
+[ext_resource type="FontFile" uid="uid://dwlxaqi6f7eoj" path="res://assets/fonts/CourierPrime-Bold.ttf" id="1_fiqku"]
+
+[resource]
+font = ExtResource("1_fiqku")

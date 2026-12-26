@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://b2uumj61ml153"]
+
+[ext_resource type="FontFile" uid="uid://dwlxaqi6f7eoj" path="res://assets/fonts/CourierPrime-Bold.ttf" id="1_suqso"]
+
+[resource]
+default_font = ExtResource("1_suqso")

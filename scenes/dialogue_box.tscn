@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://vpu2cd870lik"]
+
+[ext_resource type="LabelSettings" uid="uid://do2lpwpj88ono" path="res://assets/font.tres" id="1_fu8b5"]
+[ext_resource type="Script" uid="uid://y5esav371xvm" path="res://scripts/dialogue_box.gd" id="1_tm68y"]
+[ext_resource type="Theme" uid="uid://b2uumj61ml153" path="res://assets/dialogue.tres" id="2_tm68y"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_tm68y"]
+color = Color(0.33959264, 0.33959267, 0.33959264, 1)
+thickness = 2
+vertical = true
+
+[node name="DialogueBox" type="Control" unique_id=688681965]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tm68y")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1269026573]
+custom_minimum_size = Vector2(0, 97)
+custom_maximum_size = Vector2(-1, 97)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=656685953]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=713300375]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerContainer" type="VBoxContainer" parent="Panel/MarginContainer/Content" unique_id=1067006342]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Spacer" type="Control" parent="Panel/MarginContainer/Content/SpeakerContainer" unique_id=1398742146]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NameLabel" type="Label" parent="Panel/MarginContainer/Content/SpeakerContainer" unique_id=1349590721]
+custom_minimum_size = Vector2(100, 22)
+layout_mode = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "NAME"
+label_settings = ExtResource("1_fu8b5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="VSeparator" parent="Panel/MarginContainer/Content" unique_id=859510562]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_tm68y")
+
+[node name="TextContainer" type="VBoxContainer" parent="Panel/MarginContainer/Content" unique_id=1125338227]
+custom_minimum_size = Vector2(0, 105)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DialogueText" type="RichTextLabel" parent="Panel/MarginContainer/Content/TextContainer" unique_id=1007383301]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_tm68y")
+theme_override_constants/outline_size = 3
+text = "DIALOGUE"
+
+[node name="ContinueLabel" type="Label" parent="Panel/MarginContainer/Content/TextContainer" unique_id=1958728159]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PRESS Z"
+label_settings = ExtResource("1_fu8b5")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1254400766]
+custom_minimum_size = Vector2(94, 170)
+layout_mode = 0
+offset_left = 11.0
+offset_top = 167.0
+offset_right = 111.0
+offset_bottom = 337.0
+expand_mode = 1
+stretch_mode = 5
