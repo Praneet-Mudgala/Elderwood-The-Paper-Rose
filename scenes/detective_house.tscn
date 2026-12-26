@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://bx6wyh8wmg3ly"]
 
 [ext_resource type="TileSet" uid="uid://ccwyopnkwapli" path="res://assets/InteriorTileset.tres" id="1_ko1r6"]
+[ext_resource type="Script" uid="uid://uvwa2m4eggd7" path="res://scripts/telephone.gd" id="2_g5jha"]
+[ext_resource type="Script" uid="uid://c7vvpcdutsoo" path="res://scripts/door.gd" id="3_8bgwb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bgwb"]
 size = Vector2(66, 15.5)
@@ -34,6 +36,7 @@ tile_set = ExtResource("1_ko1r6")
 [node name="Telephone" type="Area2D" parent="Interactable" unique_id=1766601267]
 collision_layer = 3
 collision_mask = 3
+script = ExtResource("2_g5jha")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Telephone" unique_id=368462934]
 position = Vector2(216, 170.5)
@@ -42,6 +45,7 @@ shape = SubResource("RectangleShape2D_8bgwb")
 [node name="Door" type="Area2D" parent="Interactable" unique_id=1193279265]
 collision_layer = 3
 collision_mask = 3
+script = ExtResource("3_8bgwb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Door" unique_id=1562844763]
 position = Vector2(320, 279.75)

@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export var run_speed: float = 200.0
 
 var facing_direction := "Down"
-
+var movement_enabled = true
 
 func _physics_process(_delta):
 	var input_direction = Input.get_vector(
@@ -38,3 +38,8 @@ func _physics_process(_delta):
 	
 	velocity = input_direction * speed
 	move_and_slide()
+
+
+func _unhandled_input(event):
+	if event.is_action_pressed("interact") and movement_enabled:
+		$PlayerInteractionArea.try_interact()

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bwefgpksvbmfm"]
 
-[ext_resource type="Script" uid="uid://cgxysi6my72gs" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cgxysi6my72gs" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dgovth1y752j1" path="res://assets/Protagonist/MCSprites.png" id="2_g2els"]
+[ext_resource type="Script" uid="uid://d0a0w4jv4yefi" path="res://scripts/player_interaction_area.gd" id="3_qhqgy"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qhqgy"]
 load_path = "res://.godot/imported/MCSprites.png-868f4c873de342f3bee1e1695dc4e9cd.ctex"
@@ -256,7 +257,7 @@ script = ExtResource("1_3vyb7")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57316795]
 sprite_frames = SubResource("SpriteFrames_u8vuu")
 animation = &"WalkDown"
-frame_progress = 0.6967387
+frame_progress = 0.15202866
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=769752519]
 shape = SubResource("RectangleShape2D_3vyb7")
@@ -265,6 +266,7 @@ shape = SubResource("RectangleShape2D_3vyb7")
 
 [node name="PlayerInteractionArea" type="Area2D" parent="." unique_id=269928523]
 collision_mask = 3
+script = ExtResource("3_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerInteractionArea" unique_id=1998432781]
 position = Vector2(0, -0.5)
