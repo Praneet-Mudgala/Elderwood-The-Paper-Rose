@@ -37,6 +37,7 @@ shape = SubResource("RectangleShape2D_ohnqh")
 
 [node name="ToResidentialArea" type="Area2D" parent="Entrances" unique_id=1963446257]
 script = ExtResource("2_ohnqh")
+destination_scene_path = "uid://bqxd3crkrypp2"
 destination_spawn_point = "FromTownSquare"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/ToResidentialArea" unique_id=1272717106]
