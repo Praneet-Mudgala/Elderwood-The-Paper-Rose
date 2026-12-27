@@ -7,6 +7,9 @@ func _ready() -> void:
 	dialogue_box.dialogue_started.connect(_on_dialogue_started)
 	dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 	
+	var starting_district = $WorldContainer.get_child(0)
+	starting_district.transition_requested.connect(_on_transition_requested)
+	
 	# opening
 	$UI/BlackScreen.show()
 	await dialogue_box.start_dialogue([
@@ -52,6 +55,39 @@ func _ready() -> void:
 		},
 		
 	])
+
+
+func _on_transition_requested(destination: PackedScene, spawn_point: String):
+	await change_district(destination, spawn_point)
+
+
+func change_district(destination: PackedScene, spawn_point: String):
+	var black = $UI/BlackScreen
+	
+	black.show()
+	black.color = Color(0, 0, 0, 0)
+	
+	var tween = create_tween()
+	tween.tween_property(black, "color:a", 1.0, 0.5)
+	
+	for child in $WorldContainer.get_children():
+		child.queue_free()
+	
+	await get_tree().process_frame
+	
+	var new_district = destination.instantiate()
+	$WorldContainer.add_child(new_district)
+	
+	new_district.transition_requested.connect(_on_transition_requested)
+	
+	var spawn = new_district.get_node("SpawnPoints/" + spawn_point) as Marker2D
+	$Player.global_position = spawn.global_position
+	
+	tween = create_tween()
+	tween.tween_property(black, "color:a", 0.0, 0.5)
+	await tween.finished
+	
+	black.hide()
 
 
 func fade_out_black_screen():

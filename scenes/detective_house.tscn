@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://ccwyopnkwapli" path="res://assets/InteriorTileset.tres" id="1_ko1r6"]
 [ext_resource type="Script" uid="uid://uvwa2m4eggd7" path="res://scripts/telephone.gd" id="2_g5jha"]
 [ext_resource type="Script" uid="uid://c7vvpcdutsoo" path="res://scripts/detectiveFrontDoor.gd" id="3_8bgwb"]
+[ext_resource type="PackedScene" uid="uid://dmtc30rv1iwbg" path="res://scenes/c_1_train_station.tscn" id="5_41bna"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bgwb"]
 size = Vector2(66, 15.5)
@@ -48,6 +49,7 @@ shape = SubResource("RectangleShape2D_8bgwb")
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("3_8bgwb")
+destination_scene = ExtResource("5_41bna")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Door" unique_id=1562844763]
 position = Vector2(320, 279.75)

@@ -1,6 +1,10 @@
 extends Area2D
 
+signal transition_requested(destination: PackedScene, spawn_point: String)
+
 @onready var dialogue_box = get_node("/root/Main/UI/DialogueBox")
+
+@export var destination_scene: PackedScene
 
 var call_completed = false
 
@@ -19,7 +23,7 @@ func interact():
 		])
 		return
 	
-	print("used door") # placeholder
+	transition_requested.emit(destination_scene, "FromDetectiveHouse")
 
 
 func unlock_door():
