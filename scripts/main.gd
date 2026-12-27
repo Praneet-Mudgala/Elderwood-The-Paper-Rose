@@ -2,11 +2,15 @@ extends Node2D
 
 @onready var player = $Player
 @onready var dialogue_box = $UI/DialogueBox
+@onready var notebook_menu = $UI/NotebookMenu
 
 @export var c1_thug_battle_scene: PackedScene
 
 var current_battle: Node = null
 var current_district: Node = null
+var current_objective = "Call your friend on the telephone."
+var current_encounter: Node = null
+var money = 100
 
 func _ready() -> void:
 	$Player/Camera2D.enabled = true
@@ -66,6 +70,20 @@ func _ready() -> void:
 	])
 
 
+func _unhandled_input(event):
+	if event.is_action_pressed("notebook"):
+		if current_battle != null:
+			return
+		
+		if notebook_menu.visible:
+			notebook_menu.hide()
+		else:
+			update_notebook()
+			notebook_menu.show()
+		
+		get_viewport().set_input_as_handled()
+
+
 func _on_transition_requested(destination: PackedScene, spawn_point: String):
 	await change_district(destination, spawn_point)
 
@@ -119,13 +137,15 @@ func _on_dialogue_finished():
 		await fade_out_black_screen()
 
 
-func _on_battle_requested(battle_scene: PackedScene):
+func _on_battle_requested(battle_scene: PackedScene, encounter: Node):
 	if current_battle != null:
 		return
 	
 	if battle_scene == null:
 		push_error("Battle scene is missing!")
 		return
+	
+	current_encounter = encounter
 	
 	player.set_movement_enabled(false)
 	$WorldContainer.hide()
@@ -145,15 +165,22 @@ func _on_battle_finished(victory: bool):
 	current_battle.queue_free()
 	current_battle = null
 	
-	player.set_movement_enabled(true)
+	if victory:
+		money += 100
+	else:
+		money -= 100
+	
+	update_notebook()
+	
 	$WorldContainer.show()
 	player.show()
 	$Player/Camera2D.enabled = true
 	
-	if victory:
-		print("Battle won!") #placeholder
+	if current_encounter != null:
+		await current_encounter.finish_encounter(victory)
+		current_encounter = null
 	else:
-		print("Battle lost!")
+			player.set_movement_enabled(true)
 
 
 func connect_district_signals(district: Node):
@@ -162,3 +189,15 @@ func connect_district_signals(district: Node):
 	
 	if district.has_signal("battle_requested"):
 		district.battle_requested.connect(_on_battle_requested)
+	
+	if district.has_signal("objective_changed"):
+		district.objective_changed.connect(set_objective)
+
+
+func set_objective(new_objective: String):
+	current_objective = new_objective
+	update_notebook()
+
+
+func update_notebook():
+	notebook_menu.update_notebook(current_objective, money, 10, 10)

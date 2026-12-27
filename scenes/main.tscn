@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bwefgpksvbmfm" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b07hg57c1fcga" path="res://scenes/c_1_thug_battle.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://vpu2cd870lik" path="res://scenes/dialogue_box.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bc2604f38kq14" path="res://scenes/notebook_menu.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1066232067]
 script = ExtResource("1_jyhfs")
@@ -30,3 +31,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DialogueBox" parent="UI" unique_id=688681965 instance=ExtResource("4_tbgi4")]
+
+[node name="NotebookMenu" parent="UI" unique_id=2040072269 instance=ExtResource("6_tefeu")]
+visible = false

@@ -465,6 +465,8 @@ func finish_battle(victory: bool):
 	
 	update_ui()
 	
+	await get_tree().create_timer(1).timeout
+	
 	battle_finished.emit(victory)
 
 

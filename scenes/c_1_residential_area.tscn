@@ -17,6 +17,22 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("3_ocufd")
 region = Rect2(32, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_oikcp"]
+atlas = ExtResource("3_ocufd")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1skf"]
+atlas = ExtResource("3_ocufd")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8o38"]
+atlas = ExtResource("3_ocufd")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdlo8"]
+atlas = ExtResource("3_ocufd")
+region = Rect2(0, 64, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lse4j"]
 atlas = ExtResource("3_ocufd")
 region = Rect2(0, 32, 32, 32)
@@ -44,6 +60,23 @@ animations = [{
 }],
 "loop": 1,
 "name": &"IdleRight",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oikcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1skf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8o38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdlo8")
+}],
+"loop": 1,
+"name": &"WalkLeft",
 "speed": 3.0
 }, {
 "frames": [{
@@ -118,7 +151,7 @@ position = Vector2(-650, -30)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Characters/Thug" unique_id=1974846453]
 sprite_frames = SubResource("SpriteFrames_ocufd")
-animation = &"WalkRight"
+animation = &"WalkLeft"
 
 [node name="ThugStopPoint" type="Marker2D" parent="Characters" unique_id=1896917640]
 position = Vector2(-504, 125)
