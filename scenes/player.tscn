@@ -223,7 +223,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(30, 35)
 
-[node name="Player" type="CharacterBody2D" unique_id=75927202]
+[node name="Player" type="CharacterBody2D" unique_id=75927202 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57316795]

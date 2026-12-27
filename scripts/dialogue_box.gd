@@ -45,6 +45,11 @@ func _input(event):
 	if not dialogue_active:
 		return
 	
+	if event.is_action_pressed("skip") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		end_dialogue()
+		return
+	
 	if event.is_action_pressed("interact") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		advance_dialogue()

@@ -80,7 +80,7 @@ func change_district(destination: PackedScene, spawn_point: String):
 	
 	new_district.transition_requested.connect(_on_transition_requested)
 	
-	var spawn = new_district.get_node("SpawnPoints/" + spawn_point) as Marker2D
+	var spawn = new_district.get_node("Entrances/" + spawn_point) as Marker2D
 	$Player.global_position = spawn.global_position
 	
 	tween = create_tween()
