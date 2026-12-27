@@ -1,6 +1,6 @@
 extends Area2D
 
-signal battle_requested
+signal battle_requested(battle_scene: PackedScene)
 
 @onready var dialogue_box = get_node("/root/Main/UI/DialogueBox")
 
@@ -122,4 +122,4 @@ func play_encounter_cutscene():
 	
 	thug_sprite.speed_scale = 1.0
 	
-	battle_requested.emit()
+	battle_requested.emit(load("res://scenes/c_1_thug_battle.tscn"))

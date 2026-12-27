@@ -3,12 +3,21 @@ extends Node2D
 @onready var player = $Player
 @onready var dialogue_box = $UI/DialogueBox
 
+@export var c1_thug_battle_scene: PackedScene
+
+var current_battle: Node = null
+var current_district: Node = null
+
 func _ready() -> void:
+	$Player/Camera2D.enabled = true
+	
 	dialogue_box.dialogue_started.connect(_on_dialogue_started)
 	dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 	
-	var starting_district = $WorldContainer.get_child(0)
-	starting_district.transition_requested.connect(_on_transition_requested)
+	current_district = $WorldContainer.get_child(0)
+	
+	connect_district_signals(current_district)
+	
 	
 	# opening
 	$UI/BlackScreen.show()
@@ -78,7 +87,9 @@ func change_district(destination: PackedScene, spawn_point: String):
 	var new_district = destination.instantiate()
 	$WorldContainer.add_child(new_district)
 	
-	new_district.transition_requested.connect(_on_transition_requested)
+	current_district = new_district
+	
+	connect_district_signals(current_district)
 	
 	var spawn = new_district.get_node("Entrances/" + spawn_point) as Marker2D
 	$Player.global_position = spawn.global_position
@@ -106,3 +117,48 @@ func _on_dialogue_finished():
 	
 	if $UI/BlackScreen.visible:
 		await fade_out_black_screen()
+
+
+func _on_battle_requested(battle_scene: PackedScene):
+	if current_battle != null:
+		return
+	
+	if battle_scene == null:
+		push_error("Battle scene is missing!")
+		return
+	
+	player.set_movement_enabled(false)
+	$WorldContainer.hide()
+	player.hide()
+	$Player/Camera2D.enabled = false
+	
+	current_battle = battle_scene.instantiate()
+	$BattleContainer.add_child(current_battle)
+	
+	current_battle.battle_finished.connect(_on_battle_finished)
+
+
+func _on_battle_finished(victory: bool):
+	if current_battle == null:
+		return
+	
+	current_battle.queue_free()
+	current_battle = null
+	
+	player.set_movement_enabled(true)
+	$WorldContainer.show()
+	player.show()
+	$Player/Camera2D.enabled = true
+	
+	if victory:
+		print("Battle won!") #placeholder
+	else:
+		print("Battle lost!")
+
+
+func connect_district_signals(district: Node):
+	if district.has_signal("transition_requested"):
+		district.transition_requested.connect(_on_transition_requested)
+	
+	if district.has_signal("battle_requested"):
+		district.battle_requested.connect(_on_battle_requested)

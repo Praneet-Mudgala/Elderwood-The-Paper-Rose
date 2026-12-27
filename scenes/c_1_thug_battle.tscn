@@ -1,0 +1,353 @@
+[gd_scene format=3 uid="uid://b07hg57c1fcga"]
+
+[ext_resource type="Texture2D" uid="uid://cjpkxavuel87y" path="res://assets/BattleBackground.png" id="1_16xwh"]
+[ext_resource type="Script" uid="uid://bcb2rm2l1xbon" path="res://scripts/c_1_thug_battle.gd" id="1_o10jt"]
+[ext_resource type="Theme" uid="uid://b2uumj61ml153" path="res://assets/dialogue.tres" id="2_0fugy"]
+[ext_resource type="Texture2D" uid="uid://b0vmcthucg2oe" path="res://assets/Protagonist/MCBattleSprites.png" id="3_phvp8"]
+[ext_resource type="Texture2D" uid="uid://tv4sltg0d0c7" path="res://assets/ThugBattleSprites.png" id="4_hb46o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lspj1"]
+atlas = ExtResource("3_phvp8")
+region = Rect2(0, 96, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5qvu"]
+atlas = ExtResource("3_phvp8")
+region = Rect2(64, 96, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxdsb"]
+atlas = ExtResource("3_phvp8")
+region = Rect2(0, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayvqa"]
+atlas = ExtResource("3_phvp8")
+region = Rect2(64, 0, 64, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4sob2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lspj1")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5qvu")
+}],
+"loop": 0,
+"name": &"Damage",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxdsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayvqa")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtm0n"]
+atlas = ExtResource("4_hb46o")
+region = Rect2(0, 96, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvmqk"]
+atlas = ExtResource("4_hb46o")
+region = Rect2(64, 96, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqywx"]
+atlas = ExtResource("4_hb46o")
+region = Rect2(0, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwt7f"]
+atlas = ExtResource("4_hb46o")
+region = Rect2(64, 0, 64, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6p6sl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtm0n")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvmqk")
+}],
+"loop": 0,
+"name": &"Damage",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqywx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwt7f")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o10jt"]
+bg_color = Color(0.26293245, 0.26293248, 0.26293233, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70264"]
+bg_color = Color(0.26174763, 0.61646444, 0.44823784, 1)
+
+[node name="C1ThugBattle" type="Node2D" unique_id=1815731262]
+script = ExtResource("1_o10jt")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=753846431]
+position = Vector2(320, 180)
+texture = ExtResource("1_16xwh")
+
+[node name="Characters" type="Node2D" parent="." unique_id=672128554]
+
+[node name="Detective" type="Node2D" parent="Characters" unique_id=2110949083]
+position = Vector2(100, 195)
+scale = Vector2(1.5, 1.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Characters/Detective" unique_id=955468858]
+sprite_frames = SubResource("SpriteFrames_4sob2")
+animation = &"Attack"
+
+[node name="Thug" type="Node2D" parent="Characters" unique_id=315319649]
+position = Vector2(550, 150)
+scale = Vector2(1.5, 1.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Characters/Thug" unique_id=960172847]
+sprite_frames = SubResource("SpriteFrames_6p6sl")
+animation = &"Damage"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1320744889]
+
+[node name="PlayerStatus" type="Control" parent="UI" unique_id=2147205132]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 196.0
+offset_bottom = 34.0
+
+[node name="NameLabel" type="Label" parent="UI/PlayerStatus" unique_id=1124591619]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 23.0
+theme = ExtResource("2_0fugy")
+text = "Detective"
+
+[node name="HPLabel" type="Label" parent="UI/PlayerStatus" unique_id=59775633]
+layout_mode = 0
+offset_top = 25.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme = ExtResource("2_0fugy")
+text = "100/100"
+
+[node name="HPBar" type="ProgressBar" parent="UI/PlayerStatus" unique_id=639365591]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 180.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxFlat_o10jt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_70264")
+value = 100.0
+show_percentage = false
+
+[node name="EnemyStatus" type="Control" parent="UI" unique_id=1913023898]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 12.0
+offset_right = -150.0
+offset_bottom = 52.0
+grow_horizontal = 0
+
+[node name="NameLabel" type="Label" parent="UI/EnemyStatus" unique_id=1876330933]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 23.0
+theme = ExtResource("2_0fugy")
+text = "Thug"
+horizontal_alignment = 2
+
+[node name="HPLabel" type="Label" parent="UI/EnemyStatus" unique_id=1922821885]
+layout_mode = 0
+offset_top = 25.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme = ExtResource("2_0fugy")
+text = "100/100"
+horizontal_alignment = 2
+
+[node name="HPBar" type="ProgressBar" parent="UI/EnemyStatus" unique_id=1266821204]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 180.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxFlat_o10jt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_70264")
+value = 100.0
+show_percentage = false
+
+[node name="ActionMenu" type="Control" parent="UI" unique_id=1655542156]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.5
+offset_top = -50.0
+offset_right = 77.5
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="FightButton" type="Button" parent="UI/ActionMenu" unique_id=2001443838]
+layout_mode = 0
+offset_right = 145.0
+offset_bottom = 31.0
+text = "FIGHT"
+
+[node name="DefendButton" type="Button" parent="UI/ActionMenu" unique_id=1489804107]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 145.0
+offset_bottom = 65.0
+text = "DEFEND"
+
+[node name="BagButton" type="Button" parent="UI/ActionMenu" unique_id=655619778]
+layout_mode = 0
+offset_top = 68.0
+offset_right = 145.0
+offset_bottom = 99.0
+text = "BAG"
+
+[node name="MoveMenu" type="Control" parent="UI" unique_id=1027049261]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Move1Button" type="Button" parent="UI/MoveMenu" unique_id=1431655545]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 31.0
+text = "Punch
+"
+
+[node name="Move2Button" type="Button" parent="UI/MoveMenu" unique_id=686997916]
+layout_mode = 0
+offset_left = 124.0
+offset_right = 244.0
+offset_bottom = 31.0
+text = "Heavy Strike"
+
+[node name="Move3Button" type="Button" parent="UI/MoveMenu" unique_id=1507347718]
+layout_mode = 0
+offset_top = 35.0
+offset_right = 120.0
+offset_bottom = 66.0
+text = "Quick Jab"
+
+[node name="Move4Button" type="Button" parent="UI/MoveMenu" unique_id=1279847165]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 35.0
+offset_right = 244.0
+offset_bottom = 66.0
+text = "Desperation"
+
+[node name="BackButton" type="Button" parent="UI/MoveMenu" unique_id=2008307248]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 70.0
+offset_right = 182.0
+offset_bottom = 101.0
+text = "Back"
+
+[node name="BagMenu" type="Control" parent="UI" unique_id=53821270]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="HealingItemButton" type="Button" parent="UI/BagMenu" unique_id=308783751]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 31.0
+text = "Heal
+"
+
+[node name="BackButton" type="Button" parent="UI/BagMenu" unique_id=270712949]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 70.0
+offset_right = 182.0
+offset_bottom = 101.0
+text = "Back"
+
+[node name="BattleDialogue" type="Control" parent="UI" unique_id=1456435058]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -90.0
+offset_right = -10.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/BattleDialogue" unique_id=1370747394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MessageLabel" type="Label" parent="UI/BattleDialogue/PanelContainer" unique_id=839812426]
+custom_minimum_size = Vector2(600, 50)
+custom_maximum_size = Vector2(600, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_0fugy")
+text = "The thug charges you!"
+autowrap_mode = 2
