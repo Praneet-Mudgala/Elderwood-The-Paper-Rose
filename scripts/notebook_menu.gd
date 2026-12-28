@@ -16,23 +16,23 @@ extends Control
 var moves: Array[Dictionary] = [
 	{
 		"name": "Punch",
-		"min_power": 4,
-		"max_power": 7,
+		"min_power": 1,
+		"max_power": 5,
 		"accuracy": 100,
 		"speed_modifier": -1
 	},
 	{
 		"name": "Heavy Strike",
-		"min_power": 9,
-		"max_power": 18,
-		"accuracy": 75,
+		"min_power": 5,
+		"max_power": 10,
+		"accuracy": 80,
 		"speed_modifier": -3
 	},
 	{
 		"name": "Quick Jab",
 		"min_power": 1,
-		"max_power": 5,
-		"accuracy": 93,
+		"max_power": 3,
+		"accuracy": 95,
 		"speed_modifier": 5
 	},
 	{

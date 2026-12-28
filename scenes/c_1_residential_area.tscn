@@ -131,7 +131,8 @@ shape = SubResource("RectangleShape2D_ocufd")
 
 [node name="ToFriendHouse" type="Area2D" parent="Entrances" unique_id=2093503157]
 script = ExtResource("2_slpoq")
-destination_spawn_point = "FromTownSquare"
+destination_scene_path = "uid://4vrgdy22h175"
+destination_spawn_point = "FromResidentialArea"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/ToFriendHouse" unique_id=459652565]
 position = Vector2(-816.125, 342.5)
@@ -147,7 +148,7 @@ position = Vector2(-817, 387)
 [node name="Characters" type="Node2D" parent="." unique_id=1316272502]
 
 [node name="Thug" type="Node2D" parent="Characters" unique_id=1539867573]
-position = Vector2(-650, -30)
+position = Vector2(-671, 1)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Characters/Thug" unique_id=1974846453]
 sprite_frames = SubResource("SpriteFrames_ocufd")

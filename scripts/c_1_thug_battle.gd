@@ -41,11 +41,11 @@ var player_speed = 10
 
 var enemy_max_hp = 80
 var enemy_hp = 80
-var enemy_attack = 10
+var enemy_attack = 8
 var enemy_defense = 1
-var enemy_speed = 9
+var enemy_speed = 8
 
-var heal_amount = 20
+var heal_amount = 25
 var healing_items = 2
 
 var is_defending = false
@@ -55,23 +55,23 @@ var battle_over = false
 var moves: Array[Dictionary] = [
 	{
 		"name": "Punch",
-		"min_power": 4,
-		"max_power": 7,
+		"min_power": 1,
+		"max_power": 5,
 		"accuracy": 100,
 		"speed_modifier": -1
 	},
 	{
 		"name": "Heavy Strike",
-		"min_power": 9,
-		"max_power": 18,
-		"accuracy": 75,
+		"min_power": 5,
+		"max_power": 10,
+		"accuracy": 80,
 		"speed_modifier": -3
 	},
 	{
 		"name": "Quick Jab",
 		"min_power": 1,
-		"max_power": 5,
-		"accuracy": 93,
+		"max_power": 3,
+		"accuracy": 95,
 		"speed_modifier": 5
 	},
 	{
@@ -86,24 +86,31 @@ var moves: Array[Dictionary] = [
 var enemy_moves: Array[Dictionary] = [
 	{
 		"name": "Swing",
-		"min_power": 4,
-		"max_power": 7,
+		"min_power": 1,
+		"max_power": 4,
 		"accuracy": 100,
 		"speed_modifier": -1
 	},
 	{
 		"name": "Wild Swing",
 		"min_power": 5,
-		"max_power": 15,
-		"accuracy": 90,
+		"max_power": 9,
+		"accuracy": 80,
 		"speed_modifier": -3
 	},
 	{
 		"name": "Sneaky Blow",
 		"min_power": 1,
-		"max_power": 5,
-		"accuracy": 93,
+		"max_power": 3,
+		"accuracy": 95,
 		"speed_modifier": 5
+	},
+	{
+		"name": "Dirty Tactic",
+		"min_power": 1,
+		"max_power": 30,
+		"accuracy": 60,
+		"speed_modifier": -5
 	}
 ]
 
