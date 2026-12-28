@@ -13,7 +13,7 @@ The detective decides to travel back to Elderwood to solve the case.
 Currently only chapter 1 is playable, with a few things to do and one battle scene, and then an
 ending cutscene.
 
-You can play the game in your browser here!: 
+You can play the game in your browser here!: https://praneet-mudgala.github.io/Elderwood-The-Paper-Rose/
 
 ## Controls
 WASD / Arrow-Keys: Movement in the overworld
